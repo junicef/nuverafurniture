@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuvéra | Made-to-Order Furniture in Rawalpindi and Islamabad</title>
+<meta name="description" content="Nuvéra builds custom sofas, beds, wardrobes, kitchens and complete room packages in solid wood. Made to order, delivered in Rawalpindi and Islamabad.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F1EAE0;
+    --cream2:#EDE3D3;
+    --ink:#2B2420;
+    --sub:#6B5D4F;
+    --gold:#A97C50;
+    --line:#D9CCB8;
+    --walnut:#5C3A21;
+    --walnut-d:#33200F;
+    --navy:#23303A;
+    --navy-d:#141C22;
+    --terracotta:#9C5330;
+    --terracotta-d:#5C3018;
+    --olive:#4B5A3E;
+    --olive-d:#2C3524;
+    --mauve:#8C5A5A;
+    --mauve-d:#4E2F2F;
+    --maroon:#5C1A28;
+    --maroon-d:#330E16;
+    --amber:#7A4A1E;
+    --amber-d:#442A11;
+    --graphite:#3A4750;
+    --graphite-d:#20272C;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Poppins',sans-serif; font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:'Playfair Display',serif; margin:0; }
+  p{ margin:0; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .eyebrow{ font-size:12px; letter-spacing:2.5px; font-weight:600; color:var(--gold); }
+  .rule{ width:52px; height:2px; background:var(--gold); border:none; margin:18px 0; }
+  .btn{
+    display:inline-block; padding:14px 30px; border:1.5px solid var(--ink);
+    font-size:13px; letter-spacing:1px; font-weight:500; border-radius:var(--radius);
+    transition:background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn:hover{ background:var(--ink); color:var(--cream); }
+  .btn-light{ border-color:#fff; color:#fff; }
+  .btn-light:hover{ background:#fff; color:var(--ink); }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100; background:rgba(241,234,224,.94);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:84px; }
+  .logo{ display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .logo-mark{ height:34px; position:relative; display:flex; align-items:center; }
+  .logo-mark svg{ width:100%; height:100%; }
+  .logo-mark-img{ width:auto; }
+  .logo-mark-img img{ height:34px; width:auto; display:block; }
+  .logo-word{ font-family:'Playfair Display',serif; font-size:21px; letter-spacing:3px; font-weight:600; }
+  .logo-word span{ font-size:15px; }
+  nav.links{ display:flex; align-items:center; gap:30px; }
+  nav.links a{ font-size:13px; letter-spacing:.4px; color:var(--ink); position:relative; padding:4px 0; }
+  nav.links a.active, nav.links a:hover{ color:var(--gold); }
+  .menu-btn{ display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px; }
+  .menu-btn span{ width:24px; height:2px; background:var(--ink); display:block; }
+
+  /* ---------- Pages ---------- */
+  .page{ display:none; }
+  .page.active{ display:block; animation:fadein .5s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; padding:96px 0 76px; overflow:hidden; }
+  .hero.home{ min-height:640px; display:flex; align-items:center; }
+  .hero-bg{ position:absolute; inset:0; z-index:0; }
+  .hero-content{ position:relative; z-index:2; }
+  .hero-home-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center; }
+  .hero h1.display{ font-size:58px; line-height:1.05; font-weight:600; margin:22px 0 24px; }
+  .hero p.lede{ font-size:16px; line-height:1.7; color:var(--sub); max-width:480px; margin-bottom:34px; }
+  .home-visual{ aspect-ratio:5/4; border-radius:var(--radius); position:relative; overflow:hidden;
+    background:linear-gradient(155deg, var(--walnut) 0%, var(--walnut-d) 100%); }
+  .home-visual .motif{ position:absolute; inset:0; opacity:.16; }
+  .home-visual .cap{ position:absolute; left:26px; right:26px; bottom:26px; color:#fff; }
+  .home-visual .cap .k{ font-family:'Playfair Display',serif; font-size:22px; }
+
+  .cat-hero{ min-height:300px; display:flex; align-items:flex-end; color:#fff; padding-bottom:56px; }
+  .cat-hero h1{ font-size:44px; font-weight:600; }
+  .cat-hero p{ margin-top:14px; max-width:560px; opacity:.88; font-size:15px; line-height:1.65; }
+
+  /* ---------- Feature strip ---------- */
+  .strip{ background:var(--walnut-d); color:#fff; padding:26px 0; }
+  .strip .wrap{ display:flex; flex-wrap:wrap; gap:34px; justify-content:space-between; align-items:center; }
+  .strip-item{ display:flex; align-items:center; gap:12px; font-size:12.5px; letter-spacing:.6px; font-weight:500; flex:1 1 200px; }
+  .strip-item svg{ width:22px; height:22px; flex-shrink:0; }
+
+  /* ---------- Category grid on home ---------- */
+  .section{ padding:88px 0; }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{ font-size:36px; font-weight:600; margin-top:14px; }
+  .cat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .cat-card{ position:relative; aspect-ratio:3/4; border-radius:var(--radius); overflow:hidden; display:flex; align-items:flex-end; cursor:pointer; }
+  .cat-card .fill{ position:absolute; inset:0; }
+  .cat-card .fade{ position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 55%); }
+  .cat-card .icon{ position:absolute; top:20px; right:20px; width:40px; height:40px; opacity:.5; }
+  .cat-card .label{ position:relative; z-index:2; color:#fff; padding:20px; }
+  .cat-card .label .name{ font-family:'Playfair Display',serif; font-size:19px; font-weight:600; line-height:1.25; }
+  .cat-card .label .desc{ font-size:12px; opacity:.85; margin-top:6px; }
+  .cat-card:hover .fade{ background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.05) 60%); }
+
+  /* ---------- Story ---------- */
+  .story{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .story p{ font-size:15.5px; line-height:1.75; color:var(--sub); margin-bottom:18px; }
+  .story-visual{ aspect-ratio:1/1; border-radius:var(--radius); background:linear-gradient(160deg,var(--cream2),var(--line)); position:relative; display:flex; align-items:center; justify-content:center; }
+  .story-visual svg{ width:46%; opacity:.5; }
+
+  /* ---------- Product cards ---------- */
+  .intro-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:46px; flex-wrap:wrap; }
+  .intro-row p{ max-width:600px; color:var(--sub); font-size:15px; line-height:1.7; }
+  .grid4{ display:grid; grid-template-columns:repeat(2,1fr); gap:34px 30px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .card-visual{ aspect-ratio:16/10; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .card-visual .tag{ position:absolute; top:14px; left:14px; font-size:9.5px; letter-spacing:1px; color:#fff; opacity:.75; display:flex; align-items:center; gap:6px; }
+  .card-visual .tag svg{ width:14px; height:14px; opacity:.9; }
+  .card-visual .icon-big{ width:78px; height:78px; opacity:.32; }
+  .card-body{ padding:26px 26px 24px; }
+  .card-body .cat-label{ font-size:10.5px; letter-spacing:1.5px; color:var(--gold); font-weight:600; }
+  .card-body h3{ font-size:21px; margin:8px 0 4px; font-weight:600; }
+  .card-body .tagline{ font-size:12px; color:var(--sub); letter-spacing:.3px; margin-bottom:14px; }
+  .card-body .desc{ font-size:13.5px; line-height:1.65; color:var(--ink); margin-bottom:16px; }
+  .spec{ border-top:1px solid var(--line); padding-top:14px; display:grid; grid-template-columns:88px 1fr; row-gap:8px; column-gap:10px; }
+  .spec dt{ font-size:9.5px; letter-spacing:.8px; font-weight:600; color:var(--sub); align-self:start; }
+  .spec dd{ margin:0; font-size:12.5px; line-height:1.5; }
+  .swatches{ display:flex; gap:8px; margin-top:16px; align-items:center; }
+  .swatches .sw{ width:20px; height:20px; border-radius:50%; border:1px solid var(--line); }
+  .swatches .swlabel{ font-size:9.5px; letter-spacing:1px; color:var(--sub); margin-right:4px; }
+
+  /* ---------- About ---------- */
+  .value-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:50px; }
+  .value{ padding:28px 22px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); }
+  .value svg{ width:28px; height:28px; margin-bottom:16px; color:var(--walnut); }
+  .value h3{ font-size:16px; font-weight:600; margin-bottom:8px; }
+  .value p{ font-size:13px; color:var(--sub); line-height:1.6; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:11px; letter-spacing:1px; color:var(--sub); margin-bottom:7px; }
+  .field input, .field textarea{
+    width:100%; border:1px solid var(--line); background:#fff; padding:13px 14px;
+    font-family:'Poppins',sans-serif; font-size:14px; border-radius:var(--radius); color:var(--ink);
+  }
+  .field textarea{ min-height:120px; resize:vertical; }
+  .contact-info-item{ display:flex; gap:14px; margin-bottom:26px; }
+  .contact-info-item svg{ width:20px; height:20px; color:var(--walnut); flex-shrink:0; margin-top:2px; }
+  .contact-info-item .l{ font-size:11px; letter-spacing:1px; color:var(--sub); margin-bottom:3px; }
+  .contact-info-item .v{ font-size:15px; }
+  .map-block{ margin-top:10px; aspect-ratio:16/9; border-radius:var(--radius); background:repeating-linear-gradient(45deg, var(--cream2), var(--cream2) 10px, #fff 10px, #fff 20px); display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:12px; letter-spacing:1px; border:1px solid var(--line); }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--ink); color:#EDE3D3; padding:64px 0 26px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.12); }
+  .foot-grid h4{ font-size:12px; letter-spacing:1.5px; color:var(--gold); margin-bottom:18px; font-weight:600; }
+  .foot-grid a, .foot-grid p{ display:block; font-size:13px; color:#D9CDBC; margin-bottom:10px; }
+  .foot-grid a:hover{ color:#fff; }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:22px; font-size:11px; letter-spacing:1px; color:#9C8E7C; flex-wrap:wrap; gap:10px; }
+
+  /* ---------- Category icon SVG tint helper ---------- */
+  .ic{ stroke:currentColor; fill:none; stroke-width:1.4; }
+
+  @media (max-width: 900px){
+    .hero-home-grid{ grid-template-columns:1fr; }
+    .hero h1.display{ font-size:40px; }
+    .cat-grid{ grid-template-columns:repeat(2,1fr); }
+    .grid4{ grid-template-columns:1fr; }
+    .story{ grid-template-columns:1fr; }
+    .value-grid{ grid-template-columns:repeat(2,1fr); }
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    nav.links{
+      position:fixed; top:84px; left:0; right:0; background:var(--cream);
+      flex-direction:column; align-items:flex-start; padding:20px 32px 30px;
+      border-bottom:1px solid var(--line); display:none; gap:16px;
+    }
+    nav.links.open{ display:flex; }
+    .menu-btn{ display:flex; }
+  }
+  @media (max-width:560px){
+    .wrap{ padding:0 20px; }
+    .cat-grid{ grid-template-columns:1fr 1fr; }
+    .value-grid{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr; }
+    .hero h1.display{ font-size:32px; }
+    .cat-hero h1{ font-size:32px; }
+  }
+
+  /* ---------- Added: sofas / beds / hospitality ---------- */
+  .grid3{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:22px; }
+  .pcard{ background:#F8F2E8; border:1px solid var(--line); }
+  .pcard img{ width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--cream2); }
+  .pcard .pb{ padding:16px 18px 20px; }
+  .pcard h3{ font-size:19px; }
+  .pcard .tg{ font-size:13px; color:var(--sub); margin:6px 0 14px; }
+  .btn.sm{ padding:9px 18px; font-size:12px; }
+  .soon-box{ background:var(--walnut-d); color:var(--cream); text-align:center; padding:56px 24px; }
+  .soon-box h2{ color:#D9B87C; font-size:34px; }
+  .soon-box p{ max-width:640px; margin:14px auto 24px; opacity:.9; }
+  .soon-tag{ display:inline-block; background:#D9B87C; color:var(--walnut-d); padding:4px 16px; font-size:11px; letter-spacing:2px; font-weight:600; margin-bottom:14px; }
+  .pkg-grid{ display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+  .pkg-grid img{ width:100%; border:1px solid var(--line); }
+  .pkg-list{ margin:16px 0 22px; padding-left:20px; font-size:14px; line-height:1.9; }
+  .wa-float{ position:fixed; right:16px; bottom:16px; background:#25D366; color:#fff; padding:13px 20px; border-radius:40px; font-size:14px; font-weight:500; box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:200; }
+  @media(max-width:780px){ .pkg-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-inner">
+    <div class="logo" data-nav="home">
+      <span class="logo-mark logo-mark-img">
+        <img src="img/old-3757a7b4.jpg" alt="Nuvéra logo">
+      </span>
+    </div>
+    <nav class="links" id="navLinks">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#wardrobes" data-nav="wardrobes">Wardrobes &amp; Cupboards</a>
+      <a href="#showcases" data-nav="showcases">Showcases &amp; Racks</a>
+      <a href="#kitchen" data-nav="kitchen">Kitchen</a>
+      <a href="#living" data-nav="living">Sofas &amp; Living Room</a>
+      <a href="#bedroom" data-nav="bedroom">Beds &amp; Bedroom</a>
+      <a href="#drawing" data-nav="drawing">Drawing Room</a>
+      <a href="#dining" data-nav="dining">Dining Room</a>
+      <a href="#hospitality" data-nav="hospitality">Airbnb Package</a>
+      <a href="#office" data-nav="office">Office</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="img/old-3757a7b4.jpg" alt="Nuvéra logo" style="width:120px; margin-bottom:14px;">
+        <p style="margin-top:0; max-width:260px;">Own what matters. Wooden furniture built for the rooms where real life happens.</p>
+      </div>
+      <div>
+        <h4>COLLECTIONS</h4>
+        <a href="#wardrobes" data-nav="wardrobes">Wardrobes &amp; Cupboards</a>
+        <a href="#showcases" data-nav="showcases">Showcases &amp; Racks</a>
+        <a href="#kitchen" data-nav="kitchen">Kitchen Cabinets</a>
+        <a href="#living" data-nav="living">Sofas &amp; Living Room</a>
+      </div>
+      <div>
+        <h4>MORE ROOMS</h4>
+        <a href="#bedroom" data-nav="bedroom">Beds &amp; Bedroom</a>
+        <a href="#drawing" data-nav="drawing">Drawing Room</a>
+        <a href="#dining" data-nav="dining">Dining Room</a>
+        <a href="#hospitality" data-nav="hospitality">Airbnb Package</a>
+        <a href="#office" data-nav="office">Office (soon)</a>
+        <a href="#about" data-nav="about">About Us</a>
+      </div>
+      <div>
+        <h4>GET IN TOUCH</h4>
+        <p>@nuvera_furniture</p>
+        <p>0312 5092337</p>
+        <p>0319 0810565</p>
+        <a href="#contact" data-nav="contact">Contact page →</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 NUVÉRA. ALL RIGHTS RESERVED.</span>
+      <span>REAL LIFE. REAL MOMENTS. BEAUTIFULLY DESIGNED.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   ICONS (inline SVG strings, stroke = currentColor)
+========================================================= */
+const ICONS = {
+  leaf: '<svg class="ic" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>',
+  shield: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  heart: '<svg class="ic" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  layers: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+  wood: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>',
+  camera: '<svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  wardrobe: '<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="12" y1="2" x2="12" y2="22"/><circle cx="9.5" cy="12" r="0.6" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12" r="0.6" fill="currentColor" stroke="none"/></svg>',
+  showcase: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 21V9l4-6h8l4 6v12"/><path d="M4 9h16"/><path d="M9 21v-7h6v7"/></svg>',
+  kitchen: '<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="4" y1="11" x2="20" y2="11"/><rect x="8" y="6" width="3" height="3"/><rect x="8" y="14" width="3" height="3"/></svg>',
+  sofa: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 12V7a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3"/><path d="M20 12V7a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v3"/><path d="M3 12h18v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><line x1="5" y1="19" x2="5" y2="21"/><line x1="19" y1="19" x2="19" y2="21"/></svg>',
+  bed: '<svg class="ic" viewBox="0 0 24 24"><path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6"/><path d="M2 18v3M22 18v3"/><path d="M4 10V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v4"/><path d="M12 10V8a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/></svg>',
+  drawing: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 20c0-4 2-7 8-7s8 3 8 7"/><circle cx="12" cy="8" r="4"/></svg>',
+  dining: '<svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v6c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>',
+  ruler: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="M13 7l2 2M9 11l2 2M16 4l2 2"/></svg>'
+};
+
+/* =========================================================
+   CATEGORY + PRODUCT DATA
+========================================================= */
+const CATS = [
+  {
+    id:'wardrobes', nav:'Wardrobes', title:'Wardrobes & Cupboards',
+    tagline:'Quiet order for every bedroom and hallway.',
+    intro:'Sliding, hinged, or hand-carved — every wardrobe in this collection is built on solid wood frames with hardware chosen to last decades, not seasons.',
+    color:'walnut', dcolor:'walnut-d', icon:'wardrobe', img:'img/old-22cc22ce.jpg',
+    products:[
+      {n:'The Monarch Wardrobe', t:'Sliding elegance, effortless order.',
+       d:'A statement wardrobe built for calm mornings. Soft-close sliding doors glide open to reveal generous storage, with a center mirror panel and brushed brass hardware.',
+       frame:'Engineered wood core, natural walnut veneer', finish:'Satin-sealed walnut, mirror-inlay panel',
+       hardware:'Brushed brass pulls, soft-close sliding track', dims:'240 × 60 × 220 cm',
+       colors:['#5C3A21','#6B4A30','#EDE3D3'], img:'img/old-22cc22ce.jpg'},
+      {n:'Nordic Oak Wardrobe', t:'Scandinavian calm, everyday order.',
+       d:'Clean flat-panel doors and a matte oak finish bring quiet structure to a room, lifted on slim brass pin legs for an airy, grounded look.',
+       frame:'Solid oak legs, engineered wood carcass', finish:'Matte-lacquered oak veneer',
+       hardware:'Brass pin legs, concealed soft-close hinges', dims:'200 × 58 × 210 cm',
+       colors:['#C9A876','#A8A093','#8A7660']},
+      {n:'Noir Line Wardrobe', t:'Bold lacquer, quiet luxury.',
+       d:'A handleless, push-to-open wardrobe in deep high-gloss lacquer, traced with slim matte-gold trims and integrated interior LED lighting.',
+       frame:'MDF core, high-gloss lacquer, gold-trimmed edging', finish:'High-gloss lacquer, matte-gold trim',
+       hardware:'Push-to-open mechanism, integrated LED lighting', dims:'220 × 60 × 230 cm',
+       colors:['#141210','#2C3B2E','#2B2420']},
+      {n:'Heritage Armoire', t:'Carved by hand. Built for generations.',
+       d:'Solid mango wood and hand-carved detailing bring old-world craftsmanship home. Twin doors open onto a center drawer bank in antique brass.',
+       frame:'Solid mango wood, hand-carved panels', finish:'Hand-rubbed oil finish',
+       hardware:'Antique brass handles and hinges', dims:'180 × 55 × 210 cm',
+       colors:['#A9713A','#3B2A1E','#8C6B45']},
+    ]
+  },
+  {
+    id:'showcases', nav:'Showcases', title:'Showcases & Display Racks',
+    tagline:'Glass, wood, and light — for what you love to display.',
+    intro:'From lit glass showcases to full media walls, this line organizes and displays in equal measure, keeping cables and clutter fully out of sight.',
+    color:'navy', dcolor:'navy-d', icon:'showcase',
+    products:[
+      {n:'Crystal Case Showcase', t:'A quiet stage for what you love.',
+       d:'Tempered glass shelving and a slim walnut frame turn books, ceramics, and keepsakes into a considered display, lit softly from within.',
+       frame:'Solid walnut frame, tempered glass shelving', finish:'Satin walnut, clear tempered glass',
+       hardware:'Integrated LED strip, soft-close glass doors', dims:'100 × 40 × 190 cm',
+       colors:['#5C3A21','#1E1B18']},
+      {n:'Prism Display Unit', t:'Structure meets shine.',
+       d:'A modern glass-and-metal display on a powder-coated black frame, with floating glass shelves and a mirrored back panel for an expansive feel.',
+       frame:'Powder-coated steel, floating glass shelves', finish:'Matte black powder coat, mirrored back',
+       hardware:'Concealed shelf brackets, tempered glass', dims:'90 × 35 × 180 cm',
+       colors:['#1E1B18','#7A5230']},
+      {n:'Horizon Media Wall', t:'The wall your living room deserves.',
+       d:'A full media wall in walnut veneer and matte black, holding the television and everything around it behind one continuous, cable-free facade.',
+       frame:'Walnut veneer, matte black lacquer panels', finish:'Satin walnut veneer, matte black accents',
+       hardware:'Concealed cable routing, backlit display niche', dims:'320 × 40 × 180 cm',
+       colors:['#5C3A21','#2B2420']},
+      {n:'Aria TV Console', t:'Low, light, and beautifully finished.',
+       d:'A low-profile console in solid oak on tapered brass legs, with push-to-open drawers and an open cubby for AV equipment.',
+       frame:'Solid oak, tapered brass legs', finish:'Natural oil-finished oak',
+       hardware:'Push-to-open drawers, brass leg caps', dims:'180 × 42 × 45 cm',
+       colors:['#C9A876','#6B4A30','#5C3A21']},
+    ]
+  },
+  {
+    id:'kitchen', nav:'Kitchen', title:'Kitchen Cabinets & Kitchen Furniture',
+    tagline:'Modular cabinetry, built for daily life at the counter.',
+    intro:'Every kitchen line is fully modular — priced and sized to your layout — with soft-close hardware throughout and finishes chosen to wear well over years of daily use.',
+    color:'terracotta', dcolor:'terracotta-d', icon:'kitchen',
+    products:[
+      {n:'Marbello Kitchen', t:'Polished, bright, unmistakably premium.',
+       d:'High-gloss white lacquer cabinetry paired with a marble-effect quartz countertop and brushed gold hardware.',
+       frame:'MDF cabinet boxes, quartz composite countertop', finish:'High-gloss white lacquer, quartz top',
+       hardware:'Brushed gold handles, soft-close hinges', dims:'Modular — per linear meter',
+       colors:['#F1EAE0','#D8B978']},
+      {n:'Woodland Kitchen', t:'Warm wood, honest craftsmanship.',
+       d:'Shaker-style cabinet doors in natural oak with matte black handles and solid-wood open shelving for a grounded, textural feel.',
+       frame:'Solid oak face frames, plywood boxes', finish:'Matte oak veneer, open wood shelving',
+       hardware:'Matte black bar handles, soft-close hinges', dims:'Modular — per linear meter',
+       colors:['#C9A876','#6B4226']},
+      {n:'Graphite Line Kitchen', t:'Matte, minimal, architectural.',
+       d:'Handleless matte-charcoal cabinetry with brushed-steel channel pulls, paired with a warm walnut-topped island.',
+       frame:'MDF cabinet boxes, solid walnut island top', finish:'Matte charcoal lacquer, natural walnut',
+       hardware:'Brushed steel integrated channel pulls', dims:'Modular — per linear meter',
+       colors:['#2B2420','#5C3A21']},
+      {n:'Ivory Charm Kitchen', t:'Soft, classic, endlessly livable.',
+       d:'Cream shaker cabinetry with beadboard detailing and warm brass cup handles, broken up with open oak shelving.',
+       frame:'Solid wood frames, beadboard panel inserts', finish:'Ivory cream matte lacquer, oak shelving',
+       hardware:'Brass cup handles, soft-close hinges', dims:'Modular — per linear meter',
+       colors:['#EDE0C8','#6E7A5C']},
+    ]
+  },
+  {
+    id:'living', nav:'Sofas & Living Room', title:'Sofas & Living Room Furniture',
+    tagline:'Coffee tables, consoles, and shelving for everyday gathering.',
+    intro:'The pieces that hold a living room together — surfaces to set a coffee cup down, shelving for what you\u2019ve collected, and a chair built to sink into.',
+    color:'olive', dcolor:'olive-d', icon:'sofa',
+    products:[
+      {n:'Ferro Coffee Table', t:'Round, grounded, quietly detailed.',
+       d:'A fluted solid-wood base supports a marble-effect quartz top, with a slim matte-black steel inlay ring at the base.',
+       frame:'Solid mango wood base', finish:'Natural oiled wood, quartz top',
+       hardware:'Matte black steel inlay ring', dims:'90 cm diameter × 40H cm',
+       colors:['#C9A876','#5C3A21']},
+      {n:'Linear Console Table', t:'Slim structure for entry or wall.',
+       d:'An oak-topped console on black powder-coated steel legs — narrow enough for a hallway, sturdy enough for daily use.',
+       frame:'Oak veneer top, powder-coated steel legs', finish:'Satin oak, matte black metal',
+       hardware:'None — welded steel frame', dims:'140 × 35 × 80 cm',
+       colors:['#C9A876','#1E1B18']},
+      {n:'Bookworm Shelving Unit', t:'Open storage, brass-lined.',
+       d:'A modular open bookshelf in walnut veneer on a brass-finished steel frame, with adjustable shelving for books, objects, and plants.',
+       frame:'Walnut veneer shelves, brass-finished steel', finish:'Satin walnut, brushed brass frame',
+       hardware:'Adjustable shelf pins', dims:'90 × 30 × 180 cm',
+       colors:['#5C3A21','#B08F60']},
+      {n:'Nook Accent Chair', t:'A wood-framed seat for slow mornings.',
+       d:'Solid beechwood legs and a boucle-upholstered seat make this the chair a room ends up organized around.',
+       frame:'Solid beechwood legs', finish:'Natural oil finish',
+       hardware:'None', dims:'75 × 80 × 78 cm',
+       colors:['#EDE3D3','#8C9A7C','#9C5330'], img:'img/old-ea2bad2c.jpg'},
+    ]
+  },
+  {
+    id:'bedroom', nav:'Beds & Bedroom', title:'Beds & Bedroom Furniture',
+    tagline:'Beds, nightstands, and dressers for quiet mornings.',
+    intro:'Bedroom pieces built for the parts of the day no one sees — upholstered comfort where it counts, and storage that stays organized without effort.',
+    color:'mauve', dcolor:'mauve-d', icon:'bed',
+    products:[
+      {n:'Serenity Bed Frame', t:'An upholstered headboard, built to last.',
+       d:'A linen-blend upholstered headboard on solid oak legs, engineered for nightly use without ever feeling heavy in the room.',
+       frame:'Solid oak legs, plywood base', finish:'Natural oak legs, linen-blend headboard',
+       hardware:'None', dims:'Queen / King — made to order',
+       colors:['#D8CBB8','#4A4844','#7C8A6E']},
+      {n:'Aster Nightstand', t:'Small, considered, always within reach.',
+       d:'A two-drawer solid oak nightstand with brass cup pulls, sized to hold exactly what a nightstand should.',
+       frame:'Solid oak', finish:'Natural oil finish',
+       hardware:'Brass cup pulls', dims:'50 × 40 × 55 cm',
+       colors:['#C9A876','#5C3A21','#3B2A1E']},
+      {n:'Bloom Dresser', t:'Six drawers, quietly organized.',
+       d:'A wide, six-drawer dresser in satin oak with brushed brass pulls — built to hold a wardrobe\u2019s worth of folded things.',
+       frame:'Engineered wood, oak veneer', finish:'Satin oak',
+       hardware:'Brushed brass pulls', dims:'160 × 45 × 80 cm',
+       colors:['#C9A876','#5C3A21','#EDE3D3']},
+      {n:'Wren Bedroom Bench', t:'A soft landing at the foot of the bed.',
+       d:'An upholstered performance-velvet bench on solid wood legs, equally at home at the foot of a bed or along a hallway wall.',
+       frame:'Solid wood legs', finish:'Natural walnut',
+       hardware:'None', dims:'120 × 40 × 45 cm',
+       colors:['#C98A8A','#4B5A3E','#EDE3D3']},
+    ]
+  },
+  {
+    id:'drawing', nav:'Drawing Room', title:'Drawing Room Furniture',
+    tagline:'Formal pieces for the room where guests are received.',
+    intro:'Carved detailing, richer finishes, and a more formal silhouette — furniture built for the room reserved for visitors and special occasions.',
+    color:'maroon', dcolor:'maroon-d', icon:'drawing',
+    products:[
+      {n:'Regalia Console Table', t:'Hand-carved, formally finished.',
+       d:'A hand-carved mango wood console with antique brass drawer pulls, finished in a deep antique walnut stain.',
+       frame:'Solid mango wood, hand-carved detailing', finish:'Antique walnut stain',
+       hardware:'Antique brass drawer pulls', dims:'150 × 40 × 85 cm',
+       colors:['#5A2A1E','#3B2A1E']},
+      {n:'Chesterfield Wing Chair', t:'Deep tufting, classic form.',
+       d:'A wood-framed wing chair in deep-buttoned velvet with brass nailhead trim, built for formal seating that still invites you to sit.',
+       frame:'Solid beechwood, turned legs', finish:'Natural walnut stain legs',
+       hardware:'Brass nailhead trim', dims:'80 × 85 × 105 cm',
+       colors:['#2C3B2E','#5C1A28','#23303A']},
+      {n:'Grandeur Display Cabinet', t:'A formal stage for fine pieces.',
+       d:'Arched glass doors and carved solid-hardwood detailing hold fine china and collectibles behind fabric-lined shelving.',
+       frame:'Carved solid hardwood', finish:'Rich mahogany stain',
+       hardware:'Traditional brass hardware, glass shelving', dims:'120 × 45 × 200 cm',
+       colors:['#5A2A1E','#5C3A21']},
+      {n:'Opulence Coffee Table', t:'Carved wood, glass-topped.',
+       d:'A carved solid-hardwood base under a clear tempered-glass top, finished in dark walnut with antique gold trim detailing.',
+       frame:'Solid carved hardwood base', finish:'Dark walnut stain, tempered glass top',
+       hardware:'Antique gold trim detailing', dims:'130 × 70 × 45 cm',
+       colors:['#3B2A1E','#B08F60']},
+    ]
+  },
+  {
+    id:'dining', nav:'Dining Room', title:'Dining Room Furniture',
+    tagline:'Tables, chairs, and sideboards built for gathering.',
+    intro:'Solid-wood dining furniture designed for nightly dinners and long holiday tables alike — built to extend, seat, and serve for years of use.',
+    color:'amber', dcolor:'amber-d', icon:'dining',
+    products:[
+      {n:'Harvest Dining Table', t:'A table that grows with the gathering.',
+       d:'A solid oak trestle table with a concealed extension mechanism, taking a table for six to a table for eight in seconds.',
+       frame:'Solid oak, trestle base', finish:'Natural oiled oak',
+       hardware:'Concealed extension mechanism', dims:'180–220 × 95 × 75 cm',
+       colors:['#C9A876','#5C3A21']},
+      {n:'Windsor Dining Chair', t:'Solid wood, upholstered seat.',
+       d:'A solid beechwood dining chair with a performance-fabric seat cushion, sold in sets to match any table length.',
+       frame:'Solid beechwood', finish:'Natural or espresso stain',
+       hardware:'None — upholstered seat pad', dims:'45 × 52 × 88 cm',
+       colors:['#C9A876','#3B2A1E']},
+      {n:'Sideboard Buffet', t:'Storage and serving, side by side.',
+       d:'An oak-veneer sideboard with brushed brass handles, sized to hold serveware, linens, and everything a dining room needs close at hand.',
+       frame:'Engineered wood, oak veneer doors', finish:'Satin oak',
+       hardware:'Brushed brass handles', dims:'180 × 45 × 85 cm',
+       colors:['#C9A876','#5C3A21','#2B2420']},
+      {n:'Amber Bar Cabinet', t:'A glass-fronted bar, brass-lined.',
+       d:'A solid walnut bar cabinet with glass shelving and a brass wine-rack insert, built to serve as well as it stores.',
+       frame:'Solid walnut frame', finish:'Satin walnut',
+       hardware:'Glass shelving, brass wine-rack insert', dims:'90 × 40 × 130 cm',
+       colors:['#5C3A21','#1E1B18']},
+    ]
+  },
+];
+
+/* =========================================================
+   RENDER HELPERS
+========================================================= */
+function productCard(p, cat){
+  const sw = p.colors.map(c=>`<span class="sw" style="background:${c}"></span>`).join('');
+  const visual = p.img
+    ? `<div class="card-visual" style="background:#000;">
+         <img src="${p.img}" alt="${p.n} — ${cat.nav}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+       </div>`
+    : `<div class="card-visual" style="background:linear-gradient(155deg, var(--${cat.color}), var(--${cat.dcolor}));">
+         <span class="tag">${ICONS.camera}PRODUCT PHOTOGRAPHY PLACEHOLDER</span>
+         <span class="icon-big" style="color:#EDE3D3;">${ICONS[cat.icon]}</span>
+       </div>`;
+  return `
+  <div class="card">
+    ${visual}
+    <div class="card-body">
+      <div class="cat-label">${cat.nav.toUpperCase()}</div>
+      <h3>${p.n}</h3>
+      <div class="tagline">${p.t}</div>
+      <p class="desc">${p.d}</p>
+      <dl class="spec">
+        <dt>FRAME</dt><dd>${p.frame}</dd>
+        <dt>FINISH</dt><dd>${p.finish}</dd>
+        <dt>HARDWARE</dt><dd>${p.hardware}</dd>
+        <dt>DIMENSIONS</dt><dd>${p.dims}</dd>
+      </dl>
+      <div class="swatches"><span class="swlabel">FINISHES</span>${sw}</div>
+    </div>
+  </div>`;
+}
+
+function categoryPage(cat){
+  const cards = cat.products.map(p=>productCard(p,cat)).join('');
+  const heroStyle = cat.img
+    ? `background-image:linear-gradient(155deg, rgba(20,14,8,.55), rgba(20,14,8,.4)), url('${cat.img}'); background-size:cover; background-position:center;`
+    : `background:linear-gradient(155deg, var(--${cat.color}), var(--${cat.dcolor}));`;
+  return `
+  <section class="page" id="page-${cat.id}">
+    <div class="cat-hero hero" style="${heroStyle}">
+      <div class="wrap hero-content">
+        <div class="eyebrow" style="color:#D9CDBC;">COLLECTION</div>
+        <h1 class="serif">${cat.title}</h1>
+        <p>${cat.tagline}</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="wrap">
+        <div class="intro-row">
+          <p>${cat.intro}</p>
+          <a class="btn" data-nav="contact" href="#contact">Enquire about this collection</a>
+        </div>
+        ${EXTRA_BEFORE(cat)}
+        <div class="grid4">${cards}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+const NEW_SOFAS = [{"n": "Royal Cloud", "t": "Chesterfield-style tufted sectional in navy velvet", "img": "img/royal-cloud.jpg"}, {"n": "Cloud Sofa", "t": "Generous cream sectional with soft, deep seating", "img": "img/cloud-sofa.jpg"}, {"n": "Serene Curve", "t": "Curved channel-back sofa in blush velvet with brass base", "img": "img/serene-curve.jpg"}, {"n": "The Haven Leather", "t": "Leather sectional sofa in rich espresso brown", "img": "img/the-haven-leather.jpg"}, {"n": "The Arlo", "t": "Modular sectional with channel tufting in olive velvet", "img": "img/the-arlo.jpg"}, {"n": "The Luma", "t": "Modular sectional in burnt-orange velvet", "img": "img/the-luma.jpg"}, {"n": "The Haven Modular", "t": "Modular sectional with ottoman in warm taupe", "img": "img/the-haven-modular.jpg"}, {"n": "Velvet Cloud", "t": "Sculptural curved sofa in deep burgundy velvet", "img": "img/velvet-cloud.jpg"}, {"n": "Marlow Sofa", "t": "Channel-back three-seater in midnight blue velvet", "img": "img/marlow.jpg"}, {"n": "Verde Channel", "t": "Bold emerald channel-back three-seater", "img": "img/verde-channel.jpg"}, {"n": "Luxton Sofa", "t": "Modern leather three-seater on a black steel frame", "img": "img/luxton.jpg"}, {"n": "The Muse", "t": "Sculpted, flowing boucl\u00e9 sofa on slim black legs", "img": "img/the-muse.jpg"}, {"n": "The Aurelia", "t": "Channel-back sculpted sectional with exposed wood", "img": "img/the-aurelia.jpg"}, {"n": "The Solara", "t": "Curved lounge sofa with warm wood accents", "img": "img/the-solara.jpg"}, {"n": "The Elara", "t": "Wood-framed boucl\u00e9 loveseat", "img": "img/the-elara.jpg"}, {"n": "The Terra", "t": "Timber lounge sofa with slatted back and green cushions", "img": "img/the-terra.jpg"}, {"n": "The Arcadia", "t": "Sculptural wood sofa with wraparound timber back", "img": "img/the-arcadia.jpg"}];
+const NEW_BEDS = [{"n": "Noir", "t": "Quiet confidence.", "img": "img/noir.jpg"}, {"n": "Versailles", "t": "Tradition, made personal.", "img": "img/versailles.jpg"}, {"n": "Roselle", "t": "A little softer, every day.", "img": "img/roselle.jpg"}, {"n": "Monarch", "t": "Rest like royalty.", "img": "img/monarch.jpg"}, {"n": "Oslo", "t": "Simplicity feels like home.", "img": "img/oslo.jpg"}, {"n": "Zen", "t": "Make room for peace.", "img": "img/zen.jpg"}, {"n": "Aur\u00e9lia", "t": "Every evening, an occasion.", "img": "img/aurelia.jpg"}, {"n": "Luna", "t": "Comfort comes full circle.", "img": "img/luna.jpg"}, {"n": "Infinity", "t": "Dream beyond the ordinary.", "img": "img/infinity.jpg"}, {"n": "Cloud", "t": "The plush escape.", "img": "img/cloud-bed.jpg"}, {"n": "Marquise", "t": "A statement bed with a regal silhouette.", "img": "img/marquise.jpg"}, {"n": "Regency", "t": "The heritage bed.", "img": "img/regency.jpg"}, {"n": "Heritage", "t": "The legacy bed.", "img": "img/heritage.jpg"}, {"n": "Provence", "t": "The French cane bed.", "img": "img/provence.jpg"}, {"n": "Imperial", "t": "Storage bed, regal and spacious.", "img": "img/imperial.jpg"}, {"n": "Solstice", "t": "The circular bed.", "img": "img/solstice.jpg"}, {"n": "Celeste", "t": "The canopy statement.", "img": "img/celeste.jpg"}, {"n": "Sienna", "t": "The curved classic.", "img": "img/sienna.jpg"}, {"n": "Kyoto", "t": "Minimalist platform bed.", "img": "img/kyoto.jpg"}];
+
+const WA = "%s";
+function waLink(name, kind){
+  const msg = "Hi Nuvéra, I'd like a price and details for the " + name + " (" + kind + ").";
+  return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+}
+function pcard(p, kind){
+  return `<div class="pcard"><img src="${p.img}" alt="${p.n} ${kind.toLowerCase()} by Nuvéra" loading="lazy" decoding="async">
+    <div class="pb"><h3 class="serif">${p.n}</h3><div class="tg">${p.t}</div>
+    <a class="btn sm" href="${waLink(p.n,kind)}" target="_blank" rel="noopener">Ask for price</a></div></div>`;
+}
+function listPage(id, title, tagline, intro, items, kind, color, dcolor){
+  return `
+  <section class="page" id="page-${id}">
+    <div class="cat-hero hero" style="background:linear-gradient(155deg, var(--${color}), var(--${dcolor}));">
+      <div class="wrap hero-content">
+        <div class="eyebrow" style="color:#D9CDBC;">COLLECTION</div>
+        <h1 class="serif">${title}</h1><p>${tagline}</p>
+      </div>
+    </div>
+    <div class="section"><div class="wrap">
+      <div class="intro-row"><p>${intro}</p>
+        <a class="btn" href="https://wa.me/${WA}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <div class="grid3">${items.map(p=>pcard(p,kind)).join("")}</div>
+    </div></div>
+  </section>`;
+}
+const SOFAS_PAGE = listPage("sofas","Sofa Collection","Timeless design. Endless comfort.",
+  "Every piece is made to order. Resize it, re-upholster it and re-finish it to suit your space.",
+  NEW_SOFAS,"Sofa","olive","olive-d");
+const BEDS_PAGE = listPage("beds","Beds Collection","A softer end to every day.",
+  "Solid wood beds, upholstered and carved designs, storage beds and statement pieces, built to your size.",
+  NEW_BEDS,"Bed","mauve","mauve-d");
+
+const HOSP_PAGE = `
+<section class="page" id="page-hospitality">
+  <div class="cat-hero hero" style="background:linear-gradient(155deg, var(--amber), var(--amber-d));">
+    <div class="wrap hero-content">
+      <div class="eyebrow" style="color:#D9CDBC;">FOR HOSPITALITY &middot; LAUNCHING SOON</div>
+      <h1 class="serif">The Studio Apartment Package</h1>
+      <p>One call furnishes a whole studio for Airbnb hosts and hotel owners. Guest-ready. Photo-ready. Review-ready.</p>
+    </div>
+  </div>
+  <div class="section"><div class="wrap">
+    <div class="pkg-grid">
+      <div>
+        <h2 class="serif" style="font-size:30px;margin:0 0 12px;">Seven pieces. One supplier. One delivery.</h2>
+        <p>Everything is designed to belong together, so the whole studio looks matched from the first photo to the last review.</p>
+        <ul class="pkg-list">
+          <li><strong>Bed.</strong> Queen or King, your choice.</li>
+          <li><strong>Dining set.</strong> Table and 4 chairs.</li>
+          <li><strong>Side tables.</strong> Bedside, done right.</li>
+          <li><strong>Dressing table.</strong> Mirror, storage, class.</li>
+          <li><strong>Coffee set.</strong> Coffee table and 2 chairs.</li>
+          <li><strong>Curtains.</strong> Light, privacy, mood.</li>
+          <li><strong>Sofa set.</strong> 5-seater lounge.</li>
+        </ul>
+        <a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Nuvéra, I'd like prices for the Studio Apartment Package.")}" target="_blank" rel="noopener">DM for prices</a>
+      </div>
+      <img src="img/studio-package.jpg" alt="Studio apartment furniture package" loading="lazy">
+    </div>
+
+    <div class="value-grid" style="margin-top:50px;">
+      <div class="value"><h3>One call</h3><p>Seven pieces, one supplier, one delivery.</p></div>
+      <div class="value"><h3>Matching look</h3><p>Everything designed to belong together.</p></div>
+      <div class="value"><h3>Built to host</h3><p>Solid wood and durable foam for daily guest use.</p></div>
+      <div class="value"><h3>Warranty</h3><p>Warranty on frame and foam.</p></div>
+    </div>
+
+    <div style="margin-top:50px;">
+      <div class="eyebrow">WHO IT IS FOR</div>
+      <h2 class="serif" style="font-size:26px;margin:12px 0 18px;">Made for the people who furnish for others.</h2>
+      <ul class="pkg-list">
+        <li><strong>Airbnb hosts.</strong> Guest-ready studios, furnished in one call.</li>
+        <li><strong>Hotels and guest rooms.</strong> Rooms that survive daily turnover and still look boutique.</li>
+        <li><strong>Property owners and managers.</strong> One partner for a villa, a floor or a portfolio, with a warranty you can point to.</li>
+        <li><strong>Property consultants.</strong> Furnishing that helps a property show, rent and sell: consistent, durable, camera-ready.</li>
+        <li><strong>Interior designers.</strong> Your drawings, our workshop. Custom sizes, fabrics and finishes built to your moodboard.</li>
+      </ul>
+      <p style="font-size:13px;color:var(--sub);margin-top:14px;">Images are for illustration. Final designs, sizes and finishes are chosen with each client. Matching rooms and repeat orders across units, floors or future phases.</p>
+    </div>
+  </div></div>
+</section>`;
+
+const OFFICE_PAGE = `
+<section class="page" id="page-office">
+  <div class="soon-box">
+    <span class="soon-tag">LAUNCHING SOON</span>
+    <h2 class="serif">Office and Commercial Furniture</h2>
+    <p>Furniture for offices, auditoriums, commercial buildings and government spaces. Built to your drawings, in volume, with the same solid-wood quality.</p>
+    <a class="btn btn-light" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Nuvéra, please keep me updated on office furniture.")}" target="_blank" rel="noopener">Notify me</a>
+  </div>
+</section>`;
+
+function EXTRA_BEFORE(cat){
+  if(cat.id==='living') return `<h2 class="serif" style="font-size:26px;margin:8px 0 18px;">Sofa Collection</h2><div class="grid3" style="margin-bottom:46px;">${NEW_SOFAS.map(p=>pcard(p,"Sofa")).join("")}</div><h2 class="serif" style="font-size:26px;margin:8px 0 18px;">Tables, Shelving and Chairs</h2>`;
+  if(cat.id==='bedroom') return `<h2 class="serif" style="font-size:26px;margin:8px 0 18px;">Beds Collection</h2><div class="grid3" style="margin-bottom:46px;">${NEW_BEDS.map(p=>pcard(p,"Bed")).join("")}</div><h2 class="serif" style="font-size:26px;margin:8px 0 18px;">Nightstands, Dressers and Benches</h2>`;
+  return "";
+}
+
+const HOME = `
+<section class="page active" id="page-home">
+  <div class="hero home">
+    <div class="wrap hero-content hero-home-grid">
+      <div>
+        <div class="eyebrow">OWN WHAT MATTERS</div>
+        <h1 class="display serif">Wooden furniture for every room where life happens.</h1>
+        <p class="lede">Nuvéra builds wardrobes, kitchens, sofas, beds and furniture for every room, made to order in your size, fabric and finish. We deliver in Rawalpindi and Islamabad.</p>
+        <a class="btn" href="#wardrobes" data-nav="wardrobes">Explore Collections</a>
+      </div>
+      <div class="home-visual">
+        <img src="img/old-08b8df74.jpg" alt="A family relaxing together on a Nuvéra sectional" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+        <span class="fade" style="position:absolute; inset:0; background:linear-gradient(to top, rgba(20,14,8,.55), rgba(20,14,8,0) 45%);"></span>
+        <div class="cap">
+          <div class="k serif">Timeless design.</div>
+          <div style="font-size:13px; opacity:.85; margin-top:6px;">Endless comfort. Made for the moments that matter.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      ${['leaf|Premium Quality','ruler|Timeless Design','layers|Sustainable Materials','heart|Built to Last'].map(s=>{
+        const [ic,label]=s.split('|');
+        return `<div class="strip-item">${ICONS[ic]}<span>${label.toUpperCase()}</span></div>`;
+      }).join('')}
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">COLLECTIONS</div>
+        <h2 class="serif">Furniture, organized by room.</h2>
+      </div>
+      <div class="cat-grid">
+        ${CATS.map(c=>`
+          <a class="cat-card" href="#${c.id}" data-nav="${c.id}">
+            <span class="fill" style="background:linear-gradient(160deg, var(--${c.color}), var(--${c.dcolor}));"></span>
+            <span class="fade"></span>
+            <span class="icon" style="color:#fff;">${ICONS[c.icon]}</span>
+            <span class="label">
+              <div class="name serif">${c.title}</div>
+              <div class="desc">${c.tagline}</div>
+            </span>
+          </a>`).join('')}
+        ${[['hospitality','Airbnb Package','The Studio Apartment Package.','amber','amber-d'],
+           ['office','Office Furniture','Launching soon.','navy','navy-d']].map(c=>`
+          <a class="cat-card" href="#${c[0]}" data-nav="${c[0]}">
+            <span class="fill" style="background:linear-gradient(160deg, var(--${c[3]}), var(--${c[4]}));"></span>
+            <span class="fade"></span>
+            <span class="label"><div class="name serif">${c[1]}</div><div class="desc">${c[2]}</div></span>
+          </a>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="story">
+        <div>
+          <div class="eyebrow">OUR PHILOSOPHY</div>
+          <h2 class="serif" style="font-size:32px; margin:14px 0 22px;">Where storage becomes style.</h2>
+          <p>A cupboard is never just storage. A dining table is never just a surface. At Nuvéra, every wood-and-metal piece is designed to organize a room quietly, and elevate it in the same breath.</p>
+          <p>This collection brings together wardrobes, showcases, media walls, kitchens, and furniture for every living space — each built on solid wood frames, premium veneers, and considered metal detailing, finished to live beautifully for years, not seasons.</p>
+          <a class="btn" href="#about" data-nav="about">More about Nuvéra</a>
+        </div>
+        <div class="story-visual">
+          <svg viewBox="0 0 24 24" style="color:var(--walnut);">${ICONS.wood}</svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+const ABOUT = `
+<section class="page" id="page-about">
+  <div class="cat-hero hero" style="background:linear-gradient(155deg, var(--walnut), var(--walnut-d));">
+    <div class="wrap hero-content">
+      <div class="eyebrow" style="color:#D9CDBC;">ABOUT NUVÉRA</div>
+      <h1 class="serif">Own what matters.</h1>
+      <p>A furniture house built on solid wood, honest materials, and pieces made to last well past the trend they arrived in.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="wrap">
+      <div class="story">
+        <div>
+          <div class="eyebrow">OUR STORY</div>
+          <h2 class="serif" style="font-size:30px; margin:14px 0 22px;">Furniture is the quiet backdrop to everything that matters.</h2>
+          <p>Nuvéra began with a simple belief: furniture is more than form and function — it's where conversations happen, mornings unfold, and everyday moments quietly add up to a life. Every piece we design starts from that idea, not from a trend.</p>
+          <p>From wardrobes and kitchen cabinetry to dining tables and drawing room consoles, each collection is built on solid wood frames, premium veneers, and metal detailing chosen for how it wears over years — not how it photographs on day one.</p>
+        </div>
+        <div class="story-visual" style="overflow:hidden;"><img src="img/old-f7401367.jpg" alt="A father and son sharing a quiet moment in a Nuvéra armchair" style="width:100%; height:100%; object-fit:cover;"></div>
+      </div>
+      <div class="value-grid">
+        <div class="value">${ICONS.wood.replace('class="ic"','class="ic" style="stroke-width:1.2;"')}<h3>Premium Materials</h3><p>Solid wood frames, real veneers, and considered metal detailing in every collection.</p></div>
+        <div class="value">${ICONS.shield}<h3>Expert Craftsmanship</h3><p>Hand-finished details and joinery built to be lived with daily, for years.</p></div>
+        <div class="value">${ICONS.leaf}<h3>Sustainable Sourcing</h3><p>Responsibly sourced timber and finishes, chosen with the next decade in mind.</p></div>
+        <div class="value">${ICONS.heart}<h3>Lasting Comfort</h3><p>Every dimension and upholstery choice is made for real, everyday use.</p></div>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+const CONTACT = `
+<section class="page" id="page-contact">
+  <div class="cat-hero hero" style="background:linear-gradient(155deg, var(--navy), var(--navy-d)); min-height:220px;">
+    <div class="wrap hero-content">
+      <div class="eyebrow" style="color:#D9CDBC;">GET IN TOUCH</div>
+      <h1 class="serif">Let's furnish something together.</h1>
+    </div>
+  </div>
+  <div class="section">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">SEND A MESSAGE</div>
+          <h2 class="serif" style="font-size:26px; margin:12px 0 26px;">Ask about pricing, customization, or a collection</h2>
+          <form action="https://formsubmit.co/m.owais.siddi@gmail.com" method="POST">
+            <input type="hidden" name="_cc" value="junicef@gmail.com">
+            <input type="hidden" name="_subject" value="New enquiry from Nuvéra website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="http://nuveralifestyle.dpdns.org/#contact">
+            <div class="field"><label>NAME</label><input type="text" name="name" required></div>
+            <div class="field"><label>EMAIL</label><input type="email" name="email" required></div>
+            <div class="field"><label>PHONE</label><input type="tel" name="phone"></div>
+            <div class="field"><label>MESSAGE</label><textarea name="message" required></textarea></div>
+            <button class="btn" type="submit">Send Message</button>
+          </form>
+        </div>
+        <div>
+          <div class="eyebrow">SHOWROOM &amp; CONTACT</div>
+          <h2 class="serif" style="font-size:26px; margin:12px 0 26px;">Visit or reach us directly</h2>
+          <div class="contact-info-item">${ICONS.heart}<div><div class="l">INSTAGRAM</div><div class="v">@nuvera_furniture</div></div></div>
+          <div class="contact-info-item">${ICONS.shield}<div><div class="l">WHATSAPP / PHONE</div><div class="v"><a href="https://wa.me/923125092337" target="_blank" rel="noopener">0312 5092337</a><br>0319 0810565</div></div></div>
+          <div class="contact-info-item">${ICONS.leaf}<div><div class="l">EMAIL</div><div class="v">Muhammad Owais Siddiqui<br>m.owais.siddi@gmail.com<br><br>Muhammad Junaid<br>junicef@gmail.com</div></div></div>
+          <div class="map-block">SHOWROOM LOCATION MAP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+/* =========================================================
+   MOUNT
+========================================================= */
+const app = document.getElementById('app');
+app.innerHTML = HOME + CATS.map(categoryPage).join('') + HOSP_PAGE + OFFICE_PAGE + ABOUT + CONTACT;
+
+/* =========================================================
+   ROUTER
+========================================================= */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const target = document.getElementById('page-'+id) || document.getElementById('page-home');
+  target.classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    if(el.tagName === 'A' && el.closest('nav')) el.classList.toggle('active', el.dataset.nav === id);
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+  document.getElementById('navLinks').classList.remove('open');
+}
+function routeFromHash(){
+  const id = (location.hash || '#home').slice(1);
+  showPage(id);
+}
+window.addEventListener('hashchange', routeFromHash);
+document.addEventListener('click', (e)=>{
+  const el = e.target.closest('[data-nav]');
+  if(el && !el.getAttribute('href')){ showPage(el.dataset.nav); }
+});
+document.getElementById('menuBtn').addEventListener('click', ()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+routeFromHash();
+</script>
+<a class="wa-float" href="https://wa.me/923125092337" target="_blank" rel="noopener">WhatsApp us</a>
+</body>
+</html>
